@@ -1,4 +1,3 @@
-
 import React, { useState, useCallback, useEffect } from 'react';
 import { GameState, Card, PileType, GameView, GameMode } from './types';
 import { initializeGame, canMoveToTableau, canMoveToFoundation, checkWin, canMoveSequence } from './services/solitaireEngine';
@@ -421,7 +420,7 @@ const App: React.FC = () => {
             className="flex flex-col items-center gap-1 group active:scale-90 transition-all flex-1"
           >
             <div className="w-10 h-10 flex items-center justify-center bg-white/5 rounded-2xl group-hover:bg-amber-500/20 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" className="text-amber-400">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-5 h-5 text-amber-400">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
               </svg>
             </div>
@@ -433,7 +432,7 @@ const App: React.FC = () => {
             className="flex flex-col items-center gap-1 group active:scale-90 transition-all flex-1"
           >
             <div className="w-10 h-10 flex items-center justify-center bg-white/5 rounded-2xl group-hover:bg-rose-500/20 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" className="text-rose-400">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-5 h-5 text-rose-400">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
             </div>
@@ -447,7 +446,7 @@ const App: React.FC = () => {
             className="flex flex-col items-center gap-1 group active:scale-90 transition-all flex-1"
           >
             <div className="w-10 h-10 flex items-center justify-center bg-white/5 rounded-2xl group-hover:bg-cyan-500/20 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" className="text-cyan-400">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-5 h-5 text-cyan-400">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M10 9v6m4-6v6" />
               </svg>
             </div>
@@ -460,7 +459,7 @@ const App: React.FC = () => {
             className={`flex flex-col items-center gap-1 group transition-all flex-1 ${history.length === 0 ? 'opacity-20 grayscale cursor-not-allowed' : 'active:scale-90'}`}
           >
             <div className="w-10 h-10 flex items-center justify-center bg-white/5 rounded-2xl group-hover:bg-emerald-500/20 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" className="text-emerald-400">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-5 h-5 text-emerald-400">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" />
               </svg>
             </div>
@@ -471,24 +470,24 @@ const App: React.FC = () => {
 
       {isPaused && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-md animate-in fade-in duration-300">
-          <div className="bg-[#0b211a] rounded-[32px] md:rounded-[48px] border border-white/10 shadow-3xl flex flex-col w-full max-sm mx-4 overflow-hidden">
+          <div className="bg-[#0b211a] rounded-[32px] md:rounded-[48px] border border-white/10 shadow-3xl flex flex-col w-full max-w-sm mx-4 overflow-hidden">
             <div className="bg-gradient-to-r from-cyan-600 to-blue-700 p-5 md:p-6 flex items-center justify-between">
                <h2 className="text-xl md:text-2xl font-black text-white italic tracking-tighter">GAME PAUSED</h2>
                <button onClick={() => setIsPaused(false)} className="text-white/60 hover:text-white transition-colors">
-                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" md:width="28" md:height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
+                 <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 md:w-7 md:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                  </svg>
                </button>
             </div>
             <div className="p-6 md:p-8 bg-[#042f23] flex flex-col gap-4 md:gap-5">
               <button onClick={() => setIsPaused(false)} className="w-full py-4 md:py-5 bg-gradient-to-b from-emerald-400 to-emerald-600 hover:from-emerald-300 hover:to-emerald-500 text-white rounded-2xl md:rounded-3xl font-black text-lg md:text-xl shadow-lg transition-all active:scale-95 flex items-center justify-center gap-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>CONTINUE
+                <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>CONTINUE
               </button>
               <button onClick={() => startNewGame(gameState.mode, gameState.spiderSuits)} className="w-full py-3 md:py-4 bg-gradient-to-b from-cyan-400 to-cyan-600 hover:from-cyan-300 hover:to-cyan-500 text-white rounded-2xl md:rounded-3xl font-bold text-base md:text-lg shadow-lg transition-all active:scale-95 flex items-center justify-center gap-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" md:width="20" md:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>RESTART GAME
+                <svg xmlns="http://www.w3.org/2000/svg" className="w-[18px] h-[18px] md:w-5 md:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>RESTART GAME
               </button>
               <button onClick={goToMenu} className="w-full py-3 md:py-4 bg-white/5 border-2 border-white/10 text-white/60 hover:bg-white/10 rounded-2xl md:rounded-3xl font-bold text-base md:text-lg transition-all active:scale-95 flex items-center justify-center gap-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" md:width="20" md:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>HOME PAGE
+                <svg xmlns="http://www.w3.org/2000/svg" className="w-[18px] h-[18px] md:w-5 md:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>HOME PAGE
               </button>
             </div>
           </div>
