@@ -322,7 +322,7 @@ const App: React.FC = () => {
                   <div className="relative">
                     <CardView 
                       card={gameState.waste[gameState.waste.length - 1]} 
-                      isSelected={selectedCardInfo?.pileType === 'WASTE' && selectedCardInfo.cardIndex === gameState.waste.length - 1}
+                      isSelected={(selectedCardInfo?.pileType === 'WASTE' && selectedCardInfo.cardIndex === gameState.waste.length - 1)}
                       isSpider={isSpider}
                       onClick={() => handleCardClick('WASTE', undefined, gameState.waste.length - 1)}
                       onDoubleClick={() => handleAutoMove(gameState.waste[gameState.waste.length - 1], 'WASTE', undefined, gameState.waste.length - 1)}
@@ -414,9 +414,8 @@ const App: React.FC = () => {
         </div>
       </main>
 
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[100] w-[95%] max-w-[400px]">
+      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[100] w-[98%] max-w-[480px]">
         <div className="bg-[#0b211a]/95 backdrop-blur-xl border border-white/10 rounded-[28px] p-2 shadow-2xl flex items-center justify-around gap-1">
-          {/* HOME BUTTON */}
           <button 
             onClick={goToMenu}
             className="flex flex-col items-center gap-1 group active:scale-90 transition-all flex-1"
@@ -429,7 +428,6 @@ const App: React.FC = () => {
             <span className="text-[8px] font-black uppercase tracking-widest text-white/30 group-hover:text-amber-400 transition-colors">Home</span>
           </button>
 
-          {/* RESTART BUTTON */}
           <button 
             onClick={() => startNewGame(gameState.mode, gameState.spiderSuits)}
             className="flex flex-col items-center gap-1 group active:scale-90 transition-all flex-1"
@@ -439,12 +437,11 @@ const App: React.FC = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
             </div>
-            <span className="text-[8px] font-black uppercase tracking-widest text-white/30 group-hover:text-rose-400 transition-colors">Restart</span>
+            <span className="text-[8px] font-black uppercase tracking-widest text-white/30 group-hover:text-rose-400 transition-colors">Reset</span>
           </button>
 
           <div className="w-px h-8 bg-white/10 mx-1"></div>
 
-          {/* PAUSE BUTTON (Swapped with Undo) */}
           <button 
             onClick={() => setIsPaused(true)}
             className="flex flex-col items-center gap-1 group active:scale-90 transition-all flex-1"
@@ -457,7 +454,6 @@ const App: React.FC = () => {
             <span className="text-[8px] font-black uppercase tracking-widest text-white/30 group-hover:text-cyan-400 transition-colors">Pause</span>
           </button>
 
-          {/* UNDO BUTTON (Swapped with Pause) */}
           <button 
             onClick={undoMove}
             disabled={history.length === 0}
@@ -475,7 +471,7 @@ const App: React.FC = () => {
 
       {isPaused && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-md animate-in fade-in duration-300">
-          <div className="bg-[#0b211a] rounded-[32px] md:rounded-[48px] border border-white/10 shadow-3xl flex flex-col w-full max-w-sm mx-4 overflow-hidden">
+          <div className="bg-[#0b211a] rounded-[32px] md:rounded-[48px] border border-white/10 shadow-3xl flex flex-col w-full max-sm mx-4 overflow-hidden">
             <div className="bg-gradient-to-r from-cyan-600 to-blue-700 p-5 md:p-6 flex items-center justify-between">
                <h2 className="text-xl md:text-2xl font-black text-white italic tracking-tighter">GAME PAUSED</h2>
                <button onClick={() => setIsPaused(false)} className="text-white/60 hover:text-white transition-colors">
